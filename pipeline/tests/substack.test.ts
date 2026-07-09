@@ -20,7 +20,7 @@ describe("substack parsers", () => {
   it("parses recommendation links to normalized homepages", () => {
     const recs = parseRecommendations(fx("recommendations.html"));
     expect(recs).toContain("https://b.substack.com");
-    expect(recs).toContain("https://c.substack.com");
+    expect(recs).toContain("https://www.c.substack.com");
     expect(recs).toHaveLength(2);
   });
 
