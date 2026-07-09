@@ -1,100 +1,65 @@
-/**
- * Shared type definitions for the blog-graph pipeline.
- * Single source of truth for all data structures.
- */
+// src/types.ts
+export type Platform = "substack" | "other";
 
-/**
- * A blog in the ecosystem.
- */
 export interface Blog {
-  id: string;
-  url: string;
+  id: string;            // normalized host, e.g. "astralcodexten.substack.com"
+  url: string;           // homepage URL (normalized, no trailing slash)
   title: string;
   description: string;
-  platform: "substack";
+  platform: Platform;
   subscribeUrl: string;
   postCount: number;
 }
 
-/**
- * A blog post.
- */
 export interface Post {
-  id: string;
+  id: string;            // stable id derived from canonical URL
   blogId: string;
   url: string;
   title: string;
-  publishedAt: string;
+  publishedAt: string;   // ISO 8601 date string
   excerpt: string;
 }
 
-/**
- * Types of edges in the graph.
- */
 export type EdgeType = "post-link" | "recommendation";
 
-/**
- * An edge in the blog/post graph.
- */
 export interface Edge {
-  src: string;
-  dst: string;
+  src: string;           // postId (post-link) OR blogId (recommendation)
+  dst: string;           // postId (post-link) OR blogId (recommendation)
   type: EdgeType;
 }
 
-/**
- * Centrality score for a blog.
- */
 export interface BlogScore {
   blogId: string;
-  pageRank: number;
-  coreEndorsementCount: number;
+  pagerank: number;
+  coreEndorsements: number;            // # distinct core blogs pointing in
+  tier: "core" | "inner" | "periphery";
 }
 
-/**
- * Ranking score for a post.
- */
 export interface PostScore {
   postId: string;
   score: number;
-  evidence: {
-    blogId: string;
-    weight: number;
-  }[];
+  inboundBlogs: string[];              // distinct blogIds linking to this post (evidence)
 }
 
-/**
- * Blog tier classification based on centrality.
- */
-export type BlogTier = "core" | "inner" | "periphery";
-
-/**
- * Classification for a blog during curation.
- */
-export type BlogCurationStatus = "core" | "rejected" | "pending";
-
-/**
- * Curation decision for a blog.
- */
-export interface BlogCuration {
-  blogId: string;
-  status: BlogCurationStatus;
+export interface BlogDecision {
+  status: "core" | "rejected" | "pending";
   note?: string;
 }
 
-/**
- * Curation decision for a post.
- */
-export interface PostCuration {
-  postId: string;
-  action: "pin" | "hide";
+export interface PostDecision {
+  pin?: boolean;
+  hide?: boolean;
   note?: string;
 }
 
-/**
- * Configuration for a cluster.
- */
+export interface Curation {
+  blogs: Record<string, BlogDecision>; // keyed by blogId
+  posts: Record<string, PostDecision>; // keyed by postId
+}
+
 export interface ClusterConfig {
   name: string;
-  seedBlogs: string[];
+  seeds: string[];                     // seed blog homepage URLs
+  innerThreshold: number;              // >= this many core endorsements -> "inner" tier
+  weights: { postLink: number; recommendation: number };
 }
