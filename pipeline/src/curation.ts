@@ -29,10 +29,13 @@ export async function saveCuration(path: string, c: Curation): Promise<void> {
   await writeFile(path, serializeCuration(c), "utf8");
 }
 
-export function mergeCandidates(existing: Curation, candidateBlogIds: string[]): Curation {
+export function mergeCandidates(
+  existing: Curation,
+  candidates: Array<{ blogId: string; url?: string }>,
+): Curation {
   const blogs = { ...existing.blogs };
-  for (const id of candidateBlogIds) {
-    if (!(id in blogs)) blogs[id] = { status: "pending" };
+  for (const { blogId, url } of candidates) {
+    if (!(blogId in blogs)) blogs[blogId] = url ? { status: "pending", url } : { status: "pending" };
   }
   return { blogs, posts: { ...existing.posts } };
 }

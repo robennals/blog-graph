@@ -7,15 +7,19 @@ describe("curation", () => {
     expect(parseCuration(serializeCuration(c))).toEqual(c);
   });
 
-  it("merge adds pending candidates without touching existing verdicts", () => {
+  it("merge adds pending candidates (with url) without touching existing verdicts", () => {
     const existing = parseCuration(serializeCuration({
       blogs: { "a.com": { status: "core" }, "z.com": { status: "rejected" } },
       posts: {},
     }));
-    const merged = mergeCandidates(existing, ["a.com", "z.com", "new.com"]);
+    const merged = mergeCandidates(existing, [
+      { blogId: "a.com", url: "https://a.com" },
+      { blogId: "z.com", url: "https://z.com" },
+      { blogId: "new.com", url: "https://new.com" },
+    ]);
     expect(merged.blogs["a.com"].status).toBe("core");      // untouched
     expect(merged.blogs["z.com"].status).toBe("rejected");  // untouched (not re-suggested)
-    expect(merged.blogs["new.com"].status).toBe("pending"); // added
+    expect(merged.blogs["new.com"]).toEqual({ status: "pending", url: "https://new.com" });
   });
 
   it("extracts core blog ids", () => {

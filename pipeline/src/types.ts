@@ -44,6 +44,7 @@ export interface PostScore {
 export interface BlogDecision {
   status: "core" | "rejected" | "pending";
   note?: string;
+  url?: string;                        // fetch homepage URL (preserves www), recorded on discovery
 }
 
 export interface PostDecision {
