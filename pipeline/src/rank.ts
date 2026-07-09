@@ -57,7 +57,7 @@ export function rankPosts(
   edges: Edge[],
   blogPagerank: Map<string, number>,
 ): PostScore[] {
-  const blogOfPost = new Map(posts.map((p) => [p.id, p.blogId]));
+  const blogOfPost = new Map(posts.map((p) => [p.postId, p.blogId]));
   const extractBlogId = (postId: string): string => {
     const idx = postId.indexOf("/p/");
     return idx >= 0 ? postId.substring(0, idx) : postId;
@@ -75,9 +75,9 @@ export function rankPosts(
   }
   return posts
     .map((p): PostScore => {
-      const entry = acc.get(p.id);
+      const entry = acc.get(p.postId);
       return {
-        postId: p.id,
+        postId: p.postId,
         score: entry?.score ?? 0,
         inboundBlogs: entry ? [...entry.blogs] : [],
       };

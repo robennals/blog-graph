@@ -34,8 +34,8 @@ describe("rank", () => {
 
   it("ranks classic posts by inbound cross-blog links weighted by blog pagerank", () => {
     const posts: Post[] = [
-      { id: "c.com/p/1", blogId: "c.com", url: "", title: "Classic", publishedAt: "2020-01-01", excerpt: "" },
-      { id: "a.com/p/1", blogId: "a.com", url: "", title: "Other", publishedAt: "2020-01-01", excerpt: "" },
+      { postId: "c.com/p/1", blogId: "c.com", url: "", title: "Classic", publishedAt: "2020-01-01", excerpt: "" },
+      { postId: "a.com/p/1", blogId: "a.com", url: "", title: "Other", publishedAt: "2020-01-01", excerpt: "" },
     ];
     const edges: Edge[] = [
       { src: "a.com/p/1", dst: "c.com/p/1", type: "post-link" },

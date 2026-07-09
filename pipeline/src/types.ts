@@ -12,7 +12,7 @@ export interface Blog {
 }
 
 export interface Post {
-  id: string;            // stable id derived from canonical URL
+  postId: string;        // stable id derived from canonical URL
   blogId: string;
   url: string;
   title: string;
