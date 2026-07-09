@@ -28,4 +28,14 @@ describe("fetcher", () => {
     const f = createFetcher({ cacheDir: dir, minDelayMs: 0, doFetch });
     await expect(f.get("https://x.substack.com/p/missing")).rejects.toThrow(/404/);
   });
+
+  it("waits minDelayMs between live fetches to the same host", async () => {
+    const doFetch = (async () => new Response("BODY", { status: 200 })) as unknown as typeof fetch;
+    const f = createFetcher({ cacheDir: dir, minDelayMs: 100, doFetch });
+    const start = performance.now();
+    await f.get("https://x.substack.com/p/a"); // first live fetch
+    await f.get("https://x.substack.com/p/b"); // second live fetch, same host -> must wait
+    const elapsed = performance.now() - start;
+    expect(elapsed).toBeGreaterThanOrEqual(90);
+  });
 });

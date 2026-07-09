@@ -25,6 +25,9 @@ export function createFetcher(opts: FetcherOptions): Fetcher {
   const doFetch = opts.doFetch ?? fetch;
   const userAgent = opts.userAgent ?? DEFAULT_UA;
   const minDelayMs = opts.minDelayMs ?? 1000;
+  // Rate limiting assumes requests are issued sequentially per host (the v1
+  // crawler awaits each fetch before the next). Concurrent same-host requests
+  // could race past the delay; a per-host queue would be needed if that changes.
   const lastFetchByHost = new Map<string, number>();
 
   async function get(url: string): Promise<string> {
