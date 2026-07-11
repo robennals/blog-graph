@@ -1,0 +1,4 @@
+[
+  { "canonical_url": "https://a.substack.com/p/one/?utm_source=z", "title": "Post One", "post_date": "2021-03-04T12:00:00Z", "description": "First excerpt" },
+  { "canonical_url": "https://a.substack.com/p/two", "title": "Post Two", "post_date": "2022-06-01T09:30:00Z", "description": "Second excerpt" }
+]

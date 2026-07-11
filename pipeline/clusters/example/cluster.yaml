@@ -1,0 +1,7 @@
+name: example
+seeds:
+  - https://www.astralcodexten.com
+innerThreshold: 2
+weights:
+  postLink: 1
+  recommendation: 3
