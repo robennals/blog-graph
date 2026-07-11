@@ -1,2 +1,4 @@
 node_modules/
 cache/
+# recomputable derived scores per cluster (rebuild with `pipeline build`)
+clusters/*/derived/
